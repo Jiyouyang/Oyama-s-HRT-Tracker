@@ -562,13 +562,16 @@ const AppViews = ({ shell }: { shell: AppShell }) => {
                             <EditProfilePage onBack={() => handleViewChange('account')} />
                         )}
 
-                        {currentView === 'edit-avatar' && user && token && (
-                            <EditAvatarPage
-                                username={user.username}
-                                token={token}
-                                onBack={() => handleViewChange('account')}
-                            />
-                        )}
+                        {currentView === 'edit-avatar' &&
+                            user &&
+                            token &&
+                            import.meta.env.VITE_DISABLE_AVATARS !== 'true' && (
+                                <EditAvatarPage
+                                    username={user.username}
+                                    token={token}
+                                    onBack={() => handleViewChange('account')}
+                                />
+                            )}
 
                         {currentView === 'settings-transparency' && (
                             <TransparencySettings onBack={() => handleViewChange('settings')} />

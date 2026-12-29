@@ -272,6 +272,7 @@ export async function handlePublicRoutes(ctx: RequestContext): Promise<Response 
         }
         const username = url.pathname.split('/').pop();
         const genericNotFound = () => jsonError('NOT_FOUND', 'Not found', 404);
+        if (!env.AVATAR_BUCKET) return genericNotFound();
 
         try {
             const user = (await env.DB.prepare('SELECT id FROM users WHERE username = ?')

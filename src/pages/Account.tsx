@@ -675,27 +675,36 @@ const Account: React.FC<AccountProps> = ({
                         below it, rather than a centred block above a
                         left-aligned list. */}
                     <div className="flex items-center gap-4 pt-2">
-                        <button
-                            type="button"
-                            onClick={() => onNavigate('edit-avatar')}
-                            className="relative group w-16 h-16 shrink-0 rounded-full overflow-hidden cursor-pointer bg-[var(--surface-hover)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/20 focus:ring-offset-2 focus:ring-offset-[var(--bg)]"
-                            aria-label={t('avatar.change')}
-                        >
-                            <img
-                                src={avatarUrl}
-                                alt={user.username}
-                                className={`w-full h-full object-cover absolute inset-0 z-10 ${avatarError ? 'hidden' : 'block'}`}
-                                onError={() => setAvatarError(true)}
-                            />
-                            <div className="w-full h-full flex items-center justify-center text-[1.625rem] font-light text-[var(--text-muted)] absolute inset-0">
+                        {import.meta.env.VITE_DISABLE_AVATARS === 'true' ? (
+                            <span
+                                aria-hidden="true"
+                                className="grid size-16 shrink-0 place-items-center rounded-full bg-[var(--surface-hover)] text-2xl text-[var(--text-muted)]"
+                            >
                                 {user.username.charAt(0).toUpperCase()}
-                            </div>
-                            <div className="absolute inset-0 bg-black/0 group-hover:bg-black/35 transition-colors flex items-center justify-center z-20">
-                                <span className="text-white opacity-0 group-hover:opacity-100 transition-opacity font-medium text-xs text-center leading-tight px-1">
-                                    {t('avatar.change')}
-                                </span>
-                            </div>
-                        </button>
+                            </span>
+                        ) : (
+                            <button
+                                type="button"
+                                onClick={() => onNavigate('edit-avatar')}
+                                className="relative group w-16 h-16 shrink-0 rounded-full overflow-hidden cursor-pointer bg-[var(--surface-hover)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/20 focus:ring-offset-2 focus:ring-offset-[var(--bg)]"
+                                aria-label={t('avatar.change')}
+                            >
+                                <img
+                                    src={avatarUrl}
+                                    alt={user.username}
+                                    className={`w-full h-full object-cover absolute inset-0 z-10 ${avatarError ? 'hidden' : 'block'}`}
+                                    onError={() => setAvatarError(true)}
+                                />
+                                <div className="w-full h-full flex items-center justify-center text-[1.625rem] font-light text-[var(--text-muted)] absolute inset-0">
+                                    {user.username.charAt(0).toUpperCase()}
+                                </div>
+                                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/35 transition-colors flex items-center justify-center z-20">
+                                    <span className="text-white opacity-0 group-hover:opacity-100 transition-opacity font-medium text-xs text-center leading-tight px-1">
+                                        {t('avatar.change')}
+                                    </span>
+                                </div>
+                            </button>
+                        )}
                         <div className="min-w-0">
                             <div className="flex items-center gap-1.5">
                                 <span className="font-semibold text-[var(--text)] text-sm truncate">

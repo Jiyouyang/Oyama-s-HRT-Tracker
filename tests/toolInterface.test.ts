@@ -73,6 +73,24 @@ describe('/api/tool/v1', () => {
         expect(token).not.toBe('');
     });
 
+    it('keeps account deletion working without an avatar bucket', async () => {
+        expect((await call('/api/user/avatar/Alice')).response.status).toBe(404);
+        expect((await call('/api/user/avatar', { token, method: 'DELETE' })).response.status).toBe(404);
+        const upload = await worker.fetch(
+            new Request('https://example.com/api/user/avatar', {
+                method: 'PUT',
+                headers: { Authorization: `Bearer ${token}` },
+                body: new Uint8Array([0x89, 0x50]),
+            }),
+            env,
+            ctx,
+        );
+        expect(upload.status).toBe(404);
+        const removed = await call('/api/user/me', { token, method: 'DELETE', body: { password: PASSWORD } });
+        expect(removed.response.status).toBe(200);
+        expect(db.prepare("SELECT id FROM users WHERE id = 'user-1'").get()).toBeUndefined();
+    });
+
     describe('public routes', () => {
         it('serves the version and transport advertisement without auth', async () => {
             const version = await call('/api/tool/v1/version');

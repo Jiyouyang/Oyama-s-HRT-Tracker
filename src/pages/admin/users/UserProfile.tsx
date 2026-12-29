@@ -39,12 +39,14 @@ export const UserProfile: FC<{ user: AdminUser; state: UsersState }> = ({ user, 
                     </button>
                 </div>
             </form>
-            <div className={`${rowBase} min-h-12 py-3`}>
-                <span className={`text-sm ${on}`}>Picture</span>
-                <button onClick={() => handleResetAvatar(user)} className={dangerTextBtn}>
-                    <ImageOff size={16} strokeWidth={1.75} /> Remove
-                </button>
-            </div>
+            {import.meta.env.VITE_DISABLE_AVATARS !== 'true' && (
+                <div className={`${rowBase} min-h-12 py-3`}>
+                    <span className={`text-sm ${on}`}>Picture</span>
+                    <button onClick={() => handleResetAvatar(user)} className={dangerTextBtn}>
+                        <ImageOff size={16} strokeWidth={1.75} /> Remove
+                    </button>
+                </div>
+            )}
         </div>
     );
 };

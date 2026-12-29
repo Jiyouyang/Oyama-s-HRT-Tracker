@@ -6,7 +6,7 @@ import { useDialog } from '../contexts/DialogContext';
 import { useTranslation } from '../contexts/LanguageContext';
 import { BusyLabel, SwapLabel } from '../components/StableLabel';
 import PasswordPrompt from '../components/PasswordPrompt';
-import { apiErrorCode } from '../services/apiClient';
+import { apiEndpoint, apiErrorCode } from '../services/apiClient';
 import { f2fService, F2fMember, F2fStatus } from '../services/f2f';
 
 interface F2fProps {
@@ -625,7 +625,7 @@ const F2f: React.FC<F2fProps> = ({ token, onBack }) => {
                                     </div>
                                     <p className={`${muted} pt-1`}>{t('f2f.cli_help')}</p>
                                     {command(
-                                        `hrt-f2f login --server ${window.location.origin} --code ${cliCode.code} --token-out ~/.config/hrt-f2f/token`,
+                                        `hrt-f2f login --server ${new URL(apiEndpoint('/'), window.location.origin).origin} --code ${cliCode.code} --token-out ~/.config/hrt-f2f/token`,
                                         'cli-command',
                                     )}
                                 </div>

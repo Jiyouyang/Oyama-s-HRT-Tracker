@@ -95,7 +95,9 @@ const DeleteAccount: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                             <ul className={`mt-1 list-disc ps-5 space-y-0.5 text-sm leading-relaxed ${muted}`}>
                                 <li>{t('account.delete_server_backups')}</li>
                                 <li>{t('account.delete_server_shares')}</li>
-                                <li>{t('account.delete_server_avatar')}</li>
+                                {import.meta.env.VITE_DISABLE_AVATARS !== 'true' && (
+                                    <li>{t('account.delete_server_avatar')}</li>
+                                )}
                                 <li>{t('account.delete_server_signin')}</li>
                             </ul>
                         </div>

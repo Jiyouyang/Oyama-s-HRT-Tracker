@@ -153,7 +153,7 @@ export async function handleUserProfileRoute(
             env.DB.prepare('DELETE FROM users WHERE id = ?').bind(userId),
         ]);
         try {
-            await env.AVATAR_BUCKET.delete(`hrt-tracker-user-avatar/${userId}`);
+            await env.AVATAR_BUCKET?.delete(`hrt-tracker-user-avatar/${userId}`);
         } catch (e) {}
         await logDeletion(env, 'self', user?.created_at ?? null);
         return withSecurityHeaders(
@@ -166,7 +166,8 @@ export async function handleUserProfileRoute(
 
     // Avatar DELETE
     if (url.pathname === '/api/user/avatar' && request.method === 'DELETE') {
-        await env.AVATAR_BUCKET.delete(`hrt-tracker-user-avatar/${userId}`);
+        if (!env.AVATAR_BUCKET) return jsonError('NOT_FOUND', 'Not found', 404);
+        await env.AVATAR_BUCKET?.delete(`hrt-tracker-user-avatar/${userId}`);
         return withSecurityHeaders(
             new Response(JSON.stringify({ message: 'Avatar deleted' }), {
                 status: 200,
@@ -196,6 +197,7 @@ export async function handleUserProfileRoute(
                   ? 'image/png'
                   : null;
         if (!contentType) return jsonError('UNSUPPORTED_MEDIA', 'Invalid file type', 415);
+        if (!env.AVATAR_BUCKET) return jsonError('NOT_FOUND', 'Not found', 404);
         await env.AVATAR_BUCKET.put(`hrt-tracker-user-avatar/${userId}`, view, {
             httpMetadata: { contentType },
         });

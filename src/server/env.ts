@@ -1,11 +1,11 @@
 export interface Env {
     DB: D1Database;
-    ASSETS: Fetcher;
+    ASSETS?: Fetcher;
     JWT_SECRET: string;
     ADMIN_USERNAME?: string;
     ADMIN_PASSWORD?: string;
     PUBLIC_APP_ORIGIN?: string;
-    AVATAR_BUCKET: R2Bucket;
+    AVATAR_BUCKET?: R2Bucket;
     ENVIRONMENT?: string;
     HRT_RAW_ENABLED?: string;
     HRT_SERVICE_TOKEN?: string;

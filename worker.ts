@@ -347,6 +347,7 @@ export default {
         if (!url.pathname.startsWith('/api/')) {
             // Attach security headers (incl. CSP) to the document/assets too — without
             // this the CSP only rode on API responses and never reached the HTML page.
+            if (!env.ASSETS) return withSecurityHeaders(new Response('Not found', { status: 404 }));
             const assetResponse = await env.ASSETS.fetch(request);
             const securedAssetResponse = withSecurityHeaders(assetResponse);
             if (url.pathname === '/share' || url.pathname.startsWith('/share/')) {

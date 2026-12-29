@@ -67,7 +67,7 @@ export const Avatar: React.FC<{ username: string }> = ({ username }) => {
     const [failed, setFailed] = useState(false);
     return (
         <span className="grid h-9 w-9 shrink-0 place-items-center overflow-hidden rounded-full bg-[var(--surface-muted)]">
-            {failed ? (
+            {failed || import.meta.env.VITE_DISABLE_AVATARS === 'true' ? (
                 <span className={`text-xs font-medium ${muted}`}>{username.substring(0, 2).toUpperCase()}</span>
             ) : (
                 <img

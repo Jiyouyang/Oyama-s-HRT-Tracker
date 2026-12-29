@@ -573,9 +573,10 @@ export async function handleAdminRoute(ctx: RequestContext, payload: any): Promi
 
     // Admin reset avatar
     if (url.pathname.match(/^\/api\/admin\/users\/[^/]+\/avatar$/) && request.method === 'DELETE') {
+        if (!env.AVATAR_BUCKET) return jsonError('NOT_FOUND', 'Not found', 404);
         const targetId = url.pathname.split('/')[4];
         try {
-            await env.AVATAR_BUCKET.delete(`hrt-tracker-user-avatar/${targetId}`);
+            await env.AVATAR_BUCKET?.delete(`hrt-tracker-user-avatar/${targetId}`);
         } catch (e) {}
         return withSecurityHeaders(
             new Response(JSON.stringify({ message: 'Avatar reset' }), {
@@ -742,7 +743,7 @@ export async function handleAdminRoute(ctx: RequestContext, payload: any): Promi
             env.DB.prepare('DELETE FROM users WHERE id = ?').bind(targetId),
         ]);
         try {
-            await env.AVATAR_BUCKET.delete(`hrt-tracker-user-avatar/${targetId}`);
+            await env.AVATAR_BUCKET?.delete(`hrt-tracker-user-avatar/${targetId}`);
         } catch (e) {}
         if (target) await logDeletion(env, 'admin', target?.created_at ?? null);
         return withSecurityHeaders(
