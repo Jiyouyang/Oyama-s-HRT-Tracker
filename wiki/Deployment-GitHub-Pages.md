@@ -1,28 +1,26 @@
-# GitHub Pages with a Cloudflare API
+# Cloudflare Worker with a GitHub Pages redirect
 
-This branch uses v1.6.0, a Pages project at /Oyama-s-HRT-Tracker/ and a separate
-Worker. It requires D1. It does not use R2, custom avatars or a static asset
-binding on the API Worker. The normal upstream config targets a different account.
-Use `--config wrangler.pages.toml` for this deployment, including migrations.
+Use the pages-v1.6.0 branch. The app and API run on the same dedicated
+workers.dev origin. GitHub Pages only redirects to the root of that origin.
+It does not host the app, process credentials, or store health records.
+Use the Worker URL directly for bookmarks, installation and share links.
 
-1. Check the Workers plan and CPU limits before deploying. Password operations
-   use bcrypt and can exceed the Free CPU limit. Check public registration and
-   the account's spending limits before making the service public.
-2. Create a new D1 database named `hrt-tracker-prod`. Replace the placeholder
-   in a local copy of wrangler.pages.toml with its ID. Set PUBLIC_APP_ORIGIN to
-   the full Pages project URL without a trailing slash. For a different project
-   also change the base path in scripts/build-pages.sh and the social image URL.
-3. Apply migrations with
-   `npx wrangler d1 migrations apply hrt-tracker-prod --remote --config wrangler.pages.toml`.
-   Run `npx wrangler deploy --config wrangler.pages.toml`. Configure JWT_SECRET
-   as a Worker secret per the Cloudflare guide. Never place it in a VITE variable,
-   a static asset or version control. Verify API availability before publishing.
-4. Set VITE_API_ORIGIN to the public HTTPS Worker origin and run
-   `bash scripts/build-pages.sh`. Publish only dist-pages on the Pages branch.
-   Verify the app, /share/ route, cross-origin authentication and encrypted sync
-   with test data before importing personal records.
+## Deployment
 
-All projects on the same Pages origin share browser storage. GitHub advises
-against sensitive transactions like password entry on Pages. Prefer an isolated
-app origin for sensitive data. The app cannot use a raw hrt:// TLS listener on
-Workers. Admin access needs separate secrets. Do not upload backup files to GitHub.
+1. Check your Workers plan and quota. Password operations use bcrypt and may
+   exceed the Free CPU limit. Registration is public by default.
+2. Install the locked dependencies with `npm ci`. Create a fresh D1 database
+   named hrt-tracker-prod and set its database_id in wrangler.toml.
+3. Apply the migrations with `npm run wrangler:migrate:remote`. Verify that
+   `npx wrangler d1 migrations list hrt-tracker-prod --remote` shows none pending.
+4. Run `npx wrangler deploy`. The build uses the root path and same-origin API.
+   Set JWT_SECRET as a Cloudflare Worker secret as described in the README.
+   Generate it once. Rotating it invalidates existing sessions. Never include
+   it in the Git repository, CI output or static assets. Admin credentials
+   are optional. This build uses no R2 bucket and disables avatar editing.
+5. Check the Worker URL, API, share route and offline reload. Update the target
+   in scripts/build-pages.sh and the social image in index.html if the URL changes.
+6. Run `bash scripts/build-pages.sh`. Publish only the contents of the temporary
+   directory it prints to the gh-pages branch. In the fork's Pages settings
+   select gh-pages and the root directory. Verify the redirect on the project
+   URL. Do not publish dist or any export or backup files to GitHub Pages.
