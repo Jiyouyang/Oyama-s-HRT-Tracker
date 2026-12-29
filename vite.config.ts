@@ -77,7 +77,7 @@ export default defineConfig(() => {
                     cleanupOutdatedCaches: true,
                     // Shared pages require the network API and should always load the
                     // current application shell instead of an older precached shell.
-                    navigateFallbackDenylist: [/^\/share(?:\/|$)/, /^\/api(?:\/|$)/],
+                    navigateFallbackDenylist: [/\/share(?:\/|$)/, /^\/api(?:\/|$)/],
                     runtimeCaching: [
                         {
                             // Never cache API responses: they can contain
@@ -93,7 +93,7 @@ export default defineConfig(() => {
                             urlPattern: ({ request, sameOrigin, url }) =>
                                 sameOrigin &&
                                 request.destination === 'script' &&
-                                /^\/assets\/.+\.js$/.test(url.pathname),
+                                /\/assets\/.+\.js$/.test(url.pathname),
                             handler: 'CacheFirst',
                             options: {
                                 cacheName: 'route-chunks-v1',
@@ -109,7 +109,7 @@ export default defineConfig(() => {
                             urlPattern: ({ request, sameOrigin, url }) =>
                                 sameOrigin &&
                                 request.destination === 'style' &&
-                                /^\/assets\/.+\.css$/.test(url.pathname),
+                                /\/assets\/.+\.css$/.test(url.pathname),
                             handler: 'CacheFirst',
                             options: {
                                 cacheName: 'route-styles-v1',

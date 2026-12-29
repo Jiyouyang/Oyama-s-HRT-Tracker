@@ -126,7 +126,7 @@ export async function drawLevelPicture(p: LevelPicture): Promise<Blob> {
     const c = chartPicture(p.chart);
     if (!c || c.data.length === 0) throw new Error('No chart on the page');
     const T = tokens();
-    const logo = await loadImage('/pwa-192x192.png').catch(() => null);
+    const logo = await loadImage(`${import.meta.env.BASE_URL}pwa-192x192.png`).catch(() => null);
 
     // As wide as the chart's column on the page, within what reads as a card.
     const W = Math.round(Math.min(600, Math.max(340, p.chart.getBoundingClientRect().width + PAD * 2)));

@@ -90,7 +90,7 @@ const Simulator: React.FC<SimulatorProps> = ({ onBack }) => {
                         >
                             <iframe
                                 key={`${device}-${orientation}`}
-                                src="/?sim=touch"
+                                src={`${import.meta.env.BASE_URL}?sim=touch`}
                                 title={t('settings.simulator')}
                                 width={w}
                                 height={h}
